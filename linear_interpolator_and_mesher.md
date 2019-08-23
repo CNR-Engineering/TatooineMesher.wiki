@@ -1,5 +1,5 @@
 ```
-usage: write_cli_usage.py [-h] [--verbose]
+usage: linear_interpolator_and_mesher.py [-h] [--verbose]
                           [--infile_lignes_contraintes INFILE_LIGNES_CONTRAINTES]
                           [--attr_profils_travers ATTR_PROFILS_TRAVERS]
                           [--pas_long PAS_LONG]

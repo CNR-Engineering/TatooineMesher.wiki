@@ -1,20 +1,31 @@
 ```
-usage: write_cli_usage.py [-h] [--verbose] [--calc_trans CALC_TRANS]
+usage: mesh_crue10_run.py [-h] [--verbose] [--infile_rcal INFILE_RCAL]
+                          [--calc_trans CALC_TRANS]
+                          [--pattern_branchs PATTERN_BRANCHS [PATTERN_BRANCHS ...]]
                           [--dist_max DIST_MAX] [--pas_long PAS_LONG]
                           (--pas_trans PAS_TRANS | --nb_pts_trans NB_PTS_TRANS)
-                          [--constant_ech_long] [--outfile_mesh OUTFILE_MESH]
-                          infile_etu model_name infile_rcal
+                          [--constant_ech_long]
+                          infile_etu model_name outfile_mesh
 
-Génération d'un résultat 2D (format Telemac) avec plusieurs variables et plusieurs temps
+Génération d'un fichier résultat 2D (format Telemac) avec plusieurs variables et éventuellement plusieurs temps.
 La taille des éléments du maillage est controlable.
-Only results at sections (type 20) are considered.
-Consider either all steady state calculations or a single transient calculation (specify `--calc_trans` argument).
+Seulement les résultats (ou données) aux sections rattachées à des branches 20 sont considérées.
+
+Si un fichier rcal est spécifié alors on peut traiter :
+- tous les calculs permanents
+- un calcul transitoire en spécifiant son nom dans l'argument `--calc_trans`
+
+Les variables écrites dans le fichier de sortie sont :
+* FOND
+* IS LIT ACTIVE (0 = lit inactif, 1 = lit actif)
+* FROTTEMENT (moyenne sur la verticale si plusieurs valeurs)
+* Les variables supplémentaires si un résultat est lu sont :
+    * HAUTEUR D'EAU (la variable 'Z' est nécessaire)
+    * VITESSE SCALAIRE (seulement si la variable 'Vact' est présente)
 
 TODO:
-* Add constrainted lines between "lit numérotés"
-* Add Vact with filter on active beds
-* Compute Strickler coefficient (called `Kmin` or `Kact_eq` in rcal) and TAU (called `Tauact`)
-* Handle casier?
+* Tenir compte des lignes de contrainte (lit numérotés)
+* Support des casiers?
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -29,10 +40,15 @@ optional arguments:
 Modèle et run Crue10 à traiter:
   infile_etu            fichier d'étude Crue10 (etu.xml)
   model_name            nom du modèle
-  infile_rcal           fichier de résultat (rcal.xml)
+  --infile_rcal INFILE_RCAL
+                        fichier de résultat (rcal.xml) (default: None)
   --calc_trans CALC_TRANS
                         nom du calcul transitoire à traiter (sinon considère
                         tous les calculs permanents) (default: None)
+  --pattern_branchs PATTERN_BRANCHS [PATTERN_BRANCHS ...]
+                        chaîne(s) de caractères pour ne conserver que les
+                        branches dont le nom contient une de ces expressions
+                        (default: None)
 
 Paramètres pour la génération du maillage 2D:
   --dist_max DIST_MAX   distance de recherche maxi des 'intersections fictifs'
@@ -42,7 +58,6 @@ Paramètres pour la génération du maillage 2D:
                         lit (variable, ie False) (default: False)
 
 Fichier de sortie:
-  --outfile_mesh OUTFILE_MESH
-                        Résultat 2D au format slf (Telemac) (default: None)
+  outfile_mesh          Résultat 2D au format slf (Telemac)
 ```
 
