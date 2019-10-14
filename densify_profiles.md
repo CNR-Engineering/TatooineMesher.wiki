@@ -7,7 +7,9 @@ usage: densify_profiles.py [-h] [--verbose]
                           [--dist_max DIST_MAX] [--project_straight_line]
                           infile_axe infile_profils_travers outfile_profiles
 
-Densifier des profils en travers
+densify_profiles.py
+
+Interpolate intermediate cross-sections
 
 positional arguments:
   outfile_profiles      fichier de sortie contenant les profils en travers
