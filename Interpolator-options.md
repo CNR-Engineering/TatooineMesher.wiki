@@ -6,9 +6,12 @@
 <th>Longitudinal</th>
 </tr>
 <tr>
+<th colspan="3">Two Consecutive 1D interpolators</th>
+</tr>
+<tr>
 <td><code>LINEAR</code></td>
 <td>linear (degree 1)</td>
-<td style="width: 25%; height: 240px;" rowspan="5">linear (degree 1)</td>
+<td rowspan="5">linear (degree 1)</td>
 </tr>
 <tr>
 <td><code>B-SPLINE</code></td>
@@ -27,8 +30,11 @@
 <td>Cubic spline (degree 3)</td>
 </tr>
 <tr>
+<th colspan="3">Global 2D interpolator</th>
+</tr>
+<tr>
 <td><code>BILINEAR</code></td>
-<td style="width: 25%; height: 48px;" colspan="2">bilinear (2x degree 1)</td>
+<td colspan="2">bilinear (2x degree 1)</td>
 </tr>
 <tr>
 <td><code>BICUBIC</code></td>
