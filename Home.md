@@ -1,4 +1,6 @@
-<img style="float: right" src="https://github.com/CNR-Engineering/TatooineMesher/raw/master/media/logo_tatooinemesher_256px.png" width="168px" />
+# TatooineMesher User Documentation
+
+<img src="https://github.com/CNR-Engineering/TatooineMesher/raw/master/media/logo_tatooinemesher_256px.png" width="168px" />
 
 The 4 command line scripts of TatooineMesher are documented in this wiki:
 * [[densify_cross_sections.py]] : interpolate initial and intermediate cross-sections
@@ -6,11 +8,16 @@ The 4 command line scripts of TatooineMesher are documented in this wiki:
 * [[mesh_crue10_run.py]] : visualize Crue10 model geometry and results
 * [[mesh_mascaret_run.py]] : visualize Mascaret model geometry and results
 
+Click on the link above or use the sidebar to navigate to the corresponding script.
 These script files are located in the `cli` folder.
+
+The present documentation also covers:
+* [[Mesher options]]
+* [[Interpolator options]]
+* [[File formats]]
 
 ## Usage
 
-### Principle
 The scripts are available in *command line* only.
 To display the help message of a tool, use the `-h` argument.
 
