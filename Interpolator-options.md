@@ -1,4 +1,7 @@
+The argument `--interp_values` is used to choose the interpolation method(s).
+If this argument is not provided, the **linear interpolation** is used as the default interpolation for the lateral and longitudinal directions.
 
+For advanced user, the interpolation methods implemented in TatooineMesher are:
 <table>
 <tr>
 <th><code>--interp_values</code></th>
@@ -45,3 +48,5 @@
 <td colspan="2">Smooth bivariate spline approximation (2x degree 3)</td>
 </tr>
 </table>
+
+See the [reference](https://github.com/CNR-Engineering/TatooineMesher/wiki#Reference) to have a look at the comparison of these methods on a validation test case.
