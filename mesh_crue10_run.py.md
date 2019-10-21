@@ -4,10 +4,10 @@ usage: mesh_crue10_run.py [-h] [--verbose] [--infile_rcal INFILE_RCAL]
                           [--infile_dem INFILE_DEM]
                           [--branch_types_filter BRANCH_TYPES_FILTER [BRANCH_TYPES_FILTER ...]]
                           [--branch_patterns BRANCH_PATTERNS [BRANCH_PATTERNS ...]]
-                          [--dist_max DIST_MAX] [--pas_long PAS_LONG]
-                          [--pas_majeur PAS_MAJEUR]
-                          (--pas_trans PAS_TRANS | --nb_pts_trans NB_PTS_TRANS)
-                          [--constant_ech_long] [--lang {en,fr}]
+                          [--dist_max DIST_MAX] [--long_step LONG_STEP]
+                          [--floodplain_step FLOODPLAIN_STEP]
+                          (--lat_step LAT_STEP | --nb_pts_lat NB_PTS_LAT)
+                          [--constant_long_disc] [--lang {en,fr}]
                           infile_etu model_name outfile_mesh
 
 mesh_crue10_run.py
@@ -28,19 +28,16 @@ Les variables écrites dans le fichier de sortie sont :
     * HAUTEUR D'EAU (la variable 'Z' est nécessaire)
     * VITESSE SCALAIRE (seulement si la variable 'Vact' est présente)
 
-TODO:
-* Tenir compte des lignes de contrainte (lit numérotés)
-
 optional arguments:
   -h, --help            show this help message and exit
   --verbose, -v         increase output verbosity (default: False)
-  --pas_long PAS_LONG   pas d'espace longitudinal (en m) (default: None)
-  --pas_majeur PAS_MAJEUR
+  --long_step LONG_STEP
+                        pas d'espace longitudinal (en m) (default: None)
+  --floodplain_step FLOODPLAIN_STEP
                         pas d'espace pour le champ majeur (en m) (default:
                         None)
-  --pas_trans PAS_TRANS
-                        pas d'espace transversal (en m) (default: None)
-  --nb_pts_trans NB_PTS_TRANS
+  --lat_step LAT_STEP   pas d'espace transversal (en m) (default: None)
+  --nb_pts_lat NB_PTS_LAT
                         nombre de noeuds transveralement (default: None)
 
 Modèle et run Crue10 à traiter:
@@ -67,7 +64,7 @@ Paramètres pour choisir les branches à traiter:
 Paramètres pour la génération du maillage 2D:
   --dist_max DIST_MAX   distance de recherche maxi des 'intersections fictifs'
                         pour les limites de lits (en m) (default: 0.01)
-  --constant_ech_long   méthode de calcul du nombre de profils interpolés
+  --constant_long_disc  méthode de calcul du nombre de profils interpolés
                         entre profils : par profil (constant, ie True) ou par
                         lit (variable, ie False) (default: False)
 
