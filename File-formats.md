@@ -26,7 +26,7 @@ georefC       |         | X       | *.georefC | Yes
 # File for constraint lines
 * supported file formats: **shp** or **i2s** 
 * constraint lines do not cross them
-* constraint lines are oriented in the direction that the hydraulic axis
+* constraint lines are oriented in the direction of the hydraulic axis
 
 # File for meshes/surfaces
 * supported file formats: **t3s** (BlueKenue), **LandXML** ou **slf** (Telemac)
