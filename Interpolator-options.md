@@ -35,7 +35,7 @@
 <td colspan="2">bilinear (2x degree 3)</td>
 </tr>
 <tr>
-<td>BIVARIATE_SPLINE&nbsp;(not checked)</td>
+<td><code>BIVARIATE_SPLINE</code> (not checked)</td>
 <td colspan="2">Smooth bivariate spline approximation (2x degree 3)</td>
 </tr>
 </table>
