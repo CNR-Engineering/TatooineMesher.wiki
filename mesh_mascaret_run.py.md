@@ -1,6 +1,6 @@
 ```
-usage: mesh_mascaret_run.py [-h] [--verbose] [--dist_max DIST_MAX]
-                          [--long_step LONG_STEP]
+usage: mesh_mascaret_run.py [-h] [--verbose] [--dist_max DIST_MAX] --long_step
+                          LONG_STEP
                           (--lat_step LAT_STEP | --nb_pts_lat NB_PTS_LAT)
                           [--constant_long_disc]
                           [--interp_constraint_lines {LINEAR,FINITE_DIFF,CARDINAL}]
@@ -21,20 +21,21 @@ ________________________________________________________________________________
   --dist_max DIST_MAX   distance de recherche maxi des 'intersections fictifs'
                         pour les limites de lits (en m) (default: 0.01)
 
-Input Mascaret files:
+Input Mascaret files arguments:
   infile_geo            Mascaret geometry file (*.georef, *.georefC)
   --infile_res INFILE_RES
                         Mascaret results file (*.opt, *.rub) (default: None)
 
-~> Mesher/interpolator parameters:
+~> Mesher and interpolator arguments:
   --long_step LONG_STEP
                         longitudinal space step (in m) (default: None)
   --lat_step LAT_STEP   lateral space step (in m) (default: None)
   --nb_pts_lat NB_PTS_LAT
                         number of nodes crosswise (default: None)
-  --constant_long_disc  method de calcul du nombre de profils interpolés entre
-                        profils : par profil (constant, ie True) ou par lit
-                        (variable, ie False) (default: False)
+  --constant_long_disc  method to compute number of intermediate cross-
+                        sections per zone (identical between 2 consecutive
+                        cross-sections) instead of per bed/submesh (default
+                        behaviour) (default: False)
   --interp_constraint_lines {LINEAR,FINITE_DIFF,CARDINAL}
                         interpolation method for X and Y coordinates of
                         constraint lines (default: LINEAR)

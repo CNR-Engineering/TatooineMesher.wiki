@@ -1,11 +1,10 @@
 ```
-usage: mesh_crue10_run.py [-h] [--verbose] [--dist_max DIST_MAX]
-                          [--long_step LONG_STEP]
+usage: mesh_crue10_run.py [-h] [--verbose] [--dist_max DIST_MAX] --long_step
+                          LONG_STEP
                           (--lat_step LAT_STEP | --nb_pts_lat NB_PTS_LAT)
                           [--constant_long_disc]
                           [--interp_constraint_lines {LINEAR,FINITE_DIFF,CARDINAL}]
                           [--interp_values {LINEAR,B-SPLINE,AKIMA,PCHIP,CUBIC_SPLINE,BILINEAR,BICUBIC,BIVARIATE_SPLINE}]
-                          [--project_straight_line]
                           [--infile_rcal INFILE_RCAL]
                           [--calc_unsteady CALC_UNSTEADY]
                           [--infile_dem INFILE_DEM]
@@ -53,28 +52,26 @@ Crue10 input model and run (and the optional DEM):
                         elevation for the "casiers" in the floodplain (*.tif)
                         (default: None)
 
-~> Mesher/interpolator parameters:
+~> Mesher and interpolator arguments:
   --long_step LONG_STEP
                         longitudinal space step (in m) (default: None)
   --lat_step LAT_STEP   lateral space step (in m) (default: None)
   --nb_pts_lat NB_PTS_LAT
                         number of nodes crosswise (default: None)
-  --constant_long_disc  method de calcul du nombre de profils interpolés entre
-                        profils : par profil (constant, ie True) ou par lit
-                        (variable, ie False) (default: False)
+  --constant_long_disc  method to compute number of intermediate cross-
+                        sections per zone (identical between 2 consecutive
+                        cross-sections) instead of per bed/submesh (default
+                        behaviour) (default: False)
   --interp_constraint_lines {LINEAR,FINITE_DIFF,CARDINAL}
                         interpolation method for X and Y coordinates of
                         constraint lines (default: LINEAR)
   --interp_values {LINEAR,B-SPLINE,AKIMA,PCHIP,CUBIC_SPLINE,BILINEAR,BICUBIC,BIVARIATE_SPLINE}
                         interpolation method (crosswise for 1D or global 2D)
                         for values (default: LINEAR)
-  --project_straight_line
-                        project cross-sections along a straight line (linking
-                        cross-section bounds) (default: False)
   --floodplain_step FLOODPLAIN_STEP
                         floodplain space step (in m) (default: None)
 
-~> Parameters to select/filter branches:
+~> Parameters to filter branches:
   --branch_types_filter BRANCH_TYPES_FILTER [BRANCH_TYPES_FILTER ...]
                         types of branches to consider (default: [1, 2, 20])
   --branch_patterns BRANCH_PATTERNS [BRANCH_PATTERNS ...]
