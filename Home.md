@@ -21,7 +21,7 @@ densify_profiles.py -h
 ```
 
 ## Reference
-_TatooineMesher: Anisotropic interpolation from 1D cross-sections and 2D channel mesher_, **XXVIth TELEMAC-MASCARET User Conference 2019**, Toulouse (France).
+_TatooineMesher: Anisotropic interpolation from 1D cross-sections and 2D channel mesher_, L. Duron, F.-X. Cierco and K. Saad, **XXVIth TELEMAC-MASCARET User Conference 2019**, Toulouse (France).
 
 Associated files can be downloaded below:
 * [paper (8 pages)](https://github.com/CNR-Engineering/TatooineMesher/raw/master/media/publi/article/TUC2019_paper_Duron-et-al_TatooineMesher.pdf)
