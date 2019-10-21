@@ -1,20 +1,25 @@
 ```
-usage: mesh_crue10_run.py [-h] [--verbose] [--infile_rcal INFILE_RCAL]
+usage: mesh_crue10_run.py [-h] [--verbose] [--dist_max DIST_MAX]
+                          [--long_step LONG_STEP]
+                          (--lat_step LAT_STEP | --nb_pts_lat NB_PTS_LAT)
+                          [--constant_long_disc]
+                          [--interp_constraint_lines {LINEAR,FINITE_DIFF,CARDINAL}]
+                          [--interp_values {LINEAR,B-SPLINE,AKIMA,PCHIP,CUBIC_SPLINE,BILINEAR,BICUBIC,BIVARIATE_SPLINE}]
+                          [--project_straight_line]
+                          [--infile_rcal INFILE_RCAL]
                           [--calc_unsteady CALC_UNSTEADY]
                           [--infile_dem INFILE_DEM]
                           [--branch_types_filter BRANCH_TYPES_FILTER [BRANCH_TYPES_FILTER ...]]
                           [--branch_patterns BRANCH_PATTERNS [BRANCH_PATTERNS ...]]
-                          [--dist_max DIST_MAX] [--long_step LONG_STEP]
                           [--floodplain_step FLOODPLAIN_STEP]
-                          (--lat_step LAT_STEP | --nb_pts_lat NB_PTS_LAT)
-                          [--constant_long_disc] [--lang {en,fr}]
-                          infile_etu model_name outfile_mesh
+                          infile_etu model_name
+
+________________________________________________________________________________
 
 mesh_crue10_run.py
 
 Génération d'un fichier résultat 2D (format Telemac) avec plusieurs variables et éventuellement plusieurs temps.
 La taille des éléments du maillage est controlable.
-Seulement les résultats (ou données) aux sections rattachées à des branches 20 sont considérées. (FIXME)
 
 Si un fichier rcal est spécifié alors on peut traiter :
 - tous les calculs permanents
@@ -27,50 +32,53 @@ Les variables écrites dans le fichier de sortie sont :
 * Les variables supplémentaires si un résultat est lu sont :
     * HAUTEUR D'EAU (la variable 'Z' est nécessaire)
     * VITESSE SCALAIRE (seulement si la variable 'Vact' est présente)
+________________________________________________________________________________
 
-optional arguments:
+~> Optional arguments:
   -h, --help            show this help message and exit
   --verbose, -v         increase output verbosity (default: False)
-  --long_step LONG_STEP
-                        pas d'espace longitudinal (en m) (default: None)
-  --floodplain_step FLOODPLAIN_STEP
-                        pas d'espace pour le champ majeur (en m) (default:
-                        None)
-  --lat_step LAT_STEP   pas d'espace transversal (en m) (default: None)
-  --nb_pts_lat NB_PTS_LAT
-                        nombre de noeuds transveralement (default: None)
-
-Modèle et run Crue10 à traiter:
-  infile_etu            fichier d'étude Crue10 (etu.xml)
-  model_name            nom du modèle
-  --infile_rcal INFILE_RCAL
-                        fichier de résultat (rcal.xml) (default: None)
-  --calc_unsteady CALC_UNSTEADY
-                        nom du calcul transitoire à traiter (sinon considère
-                        tous les calculs permanents) (default: None)
-  --infile_dem INFILE_DEM
-                        fichier raster contenant la bathymétrie du champ
-                        majeur pour traiter les casiers (format GeoTIFF,
-                        extension .tif) (default: None)
-
-Paramètres pour choisir les branches à traiter:
-  --branch_types_filter BRANCH_TYPES_FILTER [BRANCH_TYPES_FILTER ...]
-                        types des branches à traiter (default: [1, 2, 20])
-  --branch_patterns BRANCH_PATTERNS [BRANCH_PATTERNS ...]
-                        chaîne(s) de caractères pour ne conserver que les
-                        branches dont le nom contient une de ces expressions
-                        (default: None)
-
-Paramètres pour la génération du maillage 2D:
   --dist_max DIST_MAX   distance de recherche maxi des 'intersections fictifs'
                         pour les limites de lits (en m) (default: 0.01)
-  --constant_long_disc  méthode de calcul du nombre de profils interpolés
-                        entre profils : par profil (constant, ie True) ou par
-                        lit (variable, ie False) (default: False)
 
-Fichier de sortie:
-  outfile_mesh          Résultat 2D au format slf (Telemac)
-  --lang {en,fr}        Langue pour nommer les variables du fichier de sortie
-                        (default: fr)
+Crue10 input model and run (and the optional DEM):
+  infile_etu            Crue10 study file (*.etu.xml)
+  model_name            model name
+  --infile_rcal INFILE_RCAL
+                        Crue10 results file (*.rcal.xml) (default: None)
+  --calc_unsteady CALC_UNSTEADY
+                        name of the unsteady file (otherwise considers all
+                        steady calculations) (default: None)
+  --infile_dem INFILE_DEM
+                        Raster file (geoTIFF format) containing bottom
+                        elevation for the "casiers" in the floodplain (*.tif)
+                        (default: None)
+
+~> Mesher/interpolator parameters:
+  --long_step LONG_STEP
+                        longitudinal space step (in m) (default: None)
+  --lat_step LAT_STEP   lateral space step (in m) (default: None)
+  --nb_pts_lat NB_PTS_LAT
+                        number of nodes crosswise (default: None)
+  --constant_long_disc  method de calcul du nombre de profils interpolés entre
+                        profils : par profil (constant, ie True) ou par lit
+                        (variable, ie False) (default: False)
+  --interp_constraint_lines {LINEAR,FINITE_DIFF,CARDINAL}
+                        interpolation method for X and Y coordinates of
+                        constraint lines (default: LINEAR)
+  --interp_values {LINEAR,B-SPLINE,AKIMA,PCHIP,CUBIC_SPLINE,BILINEAR,BICUBIC,BIVARIATE_SPLINE}
+                        interpolation method (crosswise for 1D or global 2D)
+                        for values (default: LINEAR)
+  --project_straight_line
+                        project cross-sections along a straight line (linking
+                        cross-section bounds) (default: False)
+  --floodplain_step FLOODPLAIN_STEP
+                        floodplain space step (in m) (default: None)
+
+~> Parameters to select/filter branches:
+  --branch_types_filter BRANCH_TYPES_FILTER [BRANCH_TYPES_FILTER ...]
+                        types of branches to consider (default: [1, 2, 20])
+  --branch_patterns BRANCH_PATTERNS [BRANCH_PATTERNS ...]
+                        list of patterns to filter branches which name does
+                        not contain any pattern (default: None)
 ```
 

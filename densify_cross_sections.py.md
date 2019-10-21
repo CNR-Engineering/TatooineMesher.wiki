@@ -1,43 +1,58 @@
 ```
-usage: densify_cross_sections.py [-h] [--verbose]
-                          [--infile_constraint_lines INFILE_CONSTRAINT_LINES]
-                          [--attr_cross_sections ATTR_CROSS_SECTIONS]
+usage: densify_cross_sections.py [-h] [--verbose] [--dist_max DIST_MAX]
                           [--long_step LONG_STEP]
                           (--lat_step LAT_STEP | --nb_pts_lat NB_PTS_LAT)
-                          [--dist_max DIST_MAX] [--project_straight_line]
+                          [--constant_long_disc]
+                          [--interp_constraint_lines {LINEAR,FINITE_DIFF,CARDINAL}]
+                          [--interp_values {LINEAR,B-SPLINE,AKIMA,PCHIP,CUBIC_SPLINE,BILINEAR,BICUBIC,BIVARIATE_SPLINE}]
+                          [--project_straight_line]
+                          [--infile_constraint_lines INFILE_CONSTRAINT_LINES]
+                          [--attr_cross_sections ATTR_CROSS_SECTIONS]
                           infile_axis infile_cross_sections outfile_sections
+
+________________________________________________________________________________
 
 densify_cross_sections.py
 
 Interpolate intermediate cross-sections
+________________________________________________________________________________
 
-positional arguments:
-  outfile_sections      output file containing interpolated cross-sections
-                        (*.i3s, *.georefC, *.shp)
-
-optional arguments:
+~> Optional arguments:
   -h, --help            show this help message and exit
   --verbose, -v         increase output verbosity (default: False)
+  --dist_max DIST_MAX   distance de recherche maxi des 'intersections fictifs'
+                        pour les limites de lits (en m) (default: 0.01)
+
+~> Input files:
+  infile_axis           hydraulic axis file (*.shp, *.i2s)
+  infile_cross_sections
+                        cross-sections file (*.shp, *.i3s)
   --infile_constraint_lines INFILE_CONSTRAINT_LINES
-                        fichier d'entrée de lignes de contrainte (*.shp,
-                        *.i2s) (default: None)
+                        constraint lines file (*.shp, *.i2s) (default: None)
   --attr_cross_sections ATTR_CROSS_SECTIONS
-                        attribut pour identifier les profils en travers
-                        (default: None)
+                        attribute to identify cross-sections (default: None)
+
+~> Mesher/interpolator parameters:
   --long_step LONG_STEP
                         longitudinal space step (in m) (default: None)
   --lat_step LAT_STEP   lateral space step (in m) (default: None)
   --nb_pts_lat NB_PTS_LAT
                         number of nodes crosswise (default: None)
-  --dist_max DIST_MAX   distance de recherche maxi des 'intersections fictifs'
-                        pour les limites de lits (en m) (default: 0.01)
+  --constant_long_disc  method de calcul du nombre de profils interpolés entre
+                        profils : par profil (constant, ie True) ou par lit
+                        (variable, ie False) (default: False)
+  --interp_constraint_lines {LINEAR,FINITE_DIFF,CARDINAL}
+                        interpolation method for X and Y coordinates of
+                        constraint lines (default: LINEAR)
+  --interp_values {LINEAR,B-SPLINE,AKIMA,PCHIP,CUBIC_SPLINE,BILINEAR,BICUBIC,BIVARIATE_SPLINE}
+                        interpolation method (crosswise for 1D or global 2D)
+                        for values (default: LINEAR)
   --project_straight_line
-                        modifie les profils avec une projection plane sur la
-                        ligne berge-à-berge (default: False)
+                        project cross-sections along a straight line (linking
+                        cross-section bounds) (default: False)
 
-Compulsory input files:
-  infile_axis           fichier d'entrée de l'axe hydraulique (*.shp, *.i2s)
-  infile_cross_sections
-                        fichier d'entrée de profils en travers (*.shp, *.i3s)
+~> Output files:
+  outfile_sections      output file containing interpolated cross-sections
+                        (*.i3s, *.georefC, *.shp)
 ```
 

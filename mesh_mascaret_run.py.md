@@ -1,38 +1,45 @@
 ```
-usage: mesh_mascaret_run.py [-h] [--verbose] [--infile_res INFILE_RES]
-                          [--dist_max DIST_MAX] [--long_step LONG_STEP]
+usage: mesh_mascaret_run.py [-h] [--verbose] [--dist_max DIST_MAX]
+                          [--long_step LONG_STEP]
                           (--lat_step LAT_STEP | --nb_pts_lat NB_PTS_LAT)
-                          [--constant_long_disc] [--lang {en,fr}]
-                          infile_geo outfile_mesh
+                          [--constant_long_disc]
+                          [--interp_constraint_lines {LINEAR,FINITE_DIFF,CARDINAL}]
+                          [--interp_values {LINEAR,B-SPLINE,AKIMA,PCHIP,CUBIC_SPLINE,BILINEAR,BICUBIC,BIVARIATE_SPLINE}]
+                          [--infile_res INFILE_RES]
+                          infile_geo
+
+________________________________________________________________________________
 
 mesh_mascaret_run.py
 
 Mesh Mascaret geometry and results if specified
+________________________________________________________________________________
 
-optional arguments:
+~> Optional arguments:
   -h, --help            show this help message and exit
   --verbose, -v         increase output verbosity (default: False)
+  --dist_max DIST_MAX   distance de recherche maxi des 'intersections fictifs'
+                        pour les limites de lits (en m) (default: 0.01)
+
+Input Mascaret files:
+  infile_geo            Mascaret geometry file (*.georef, *.georefC)
+  --infile_res INFILE_RES
+                        Mascaret results file (*.opt, *.rub) (default: None)
+
+~> Mesher/interpolator parameters:
   --long_step LONG_STEP
                         longitudinal space step (in m) (default: None)
   --lat_step LAT_STEP   lateral space step (in m) (default: None)
   --nb_pts_lat NB_PTS_LAT
                         number of nodes crosswise (default: None)
-
-Mascaret input files:
-  infile_geo            Mascaret geometry file (*.georef, *.georefC)
-  --infile_res INFILE_RES
-                        Mascaret results file (*.opt, *.rub) (default: None)
-
-Parameters to generate the 2D mesh:
-  --dist_max DIST_MAX   maximum search distance to rescue intersections for
-                        limits (in m) (default: 0.01)
-  --constant_long_disc  method to compute the number of intermediate profiles:
-                        per profile (constant, ie True) or per bed (variable,
-                        ie False) (default: False)
-
-Output file:
-  outfile_mesh          Telemac results file
-  --lang {en,fr}        language for standard variables in output file
-                        (default: fr)
+  --constant_long_disc  method de calcul du nombre de profils interpolés entre
+                        profils : par profil (constant, ie True) ou par lit
+                        (variable, ie False) (default: False)
+  --interp_constraint_lines {LINEAR,FINITE_DIFF,CARDINAL}
+                        interpolation method for X and Y coordinates of
+                        constraint lines (default: LINEAR)
+  --interp_values {LINEAR,B-SPLINE,AKIMA,PCHIP,CUBIC_SPLINE,BILINEAR,BICUBIC,BIVARIATE_SPLINE}
+                        interpolation method (crosswise for 1D or global 2D)
+                        for values (default: LINEAR)
 ```
 
