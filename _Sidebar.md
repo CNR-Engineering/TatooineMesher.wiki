@@ -1,6 +1,6 @@
-* [[File formats]]
 * [[Mesher options]]
 * [[Interpolator options]]
+* [[File formats]]
 
 * [[densify_profiles.py]]
 * [[mesher_and_interpolator.py]]
