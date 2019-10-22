@@ -21,7 +21,7 @@ ________________________________________________________________________________
   --dist_max DIST_MAX   distance de recherche maxi des 'intersections fictifs'
                         pour les limites de lits (en m) (default: 0.01)
 
-Input Mascaret files arguments:
+~> Input Mascaret files arguments:
   infile_geo            Mascaret geometry file (*.georef, *.georefC)
   --infile_res INFILE_RES
                         Mascaret results file (*.opt, *.rub) (default: None)

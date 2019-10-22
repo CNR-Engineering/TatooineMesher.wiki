@@ -39,7 +39,7 @@ ________________________________________________________________________________
   --dist_max DIST_MAX   distance de recherche maxi des 'intersections fictifs'
                         pour les limites de lits (en m) (default: 0.01)
 
-Crue10 input model and run (and the optional DEM):
+~> Crue10 input model and run (and the optional DEM):
   infile_etu            Crue10 study file (*.etu.xml)
   model_name            model name
   --infile_rcal INFILE_RCAL
