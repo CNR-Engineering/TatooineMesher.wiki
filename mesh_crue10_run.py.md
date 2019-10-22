@@ -36,8 +36,8 @@ ________________________________________________________________________________
 ~> Optional arguments:
   -h, --help            show this help message and exit
   --verbose, -v         increase output verbosity (default: False)
-  --dist_max DIST_MAX   distance de recherche maxi des 'intersections fictifs'
-                        pour les limites de lits (en m) (default: 0.01)
+  --dist_max DIST_MAX   maximum search distance to rescue intersections for
+                        limits (in m) (default: 0.01)
 
 ~> Crue10 input model and run (and the optional DEM):
   infile_etu            Crue10 study file (*.etu.xml)
@@ -72,7 +72,8 @@ ________________________________________________________________________________
                         floodplain space step (in m) (default: None)
 
 ~> Output files arguments:
-  outfile_mesh          Telemac results file
+  outfile_mesh          2D results file. Supports formats: Telemac (*.slf),
+                        BlueKenue (*.t3s) and LandXML (*.xml)
   --lang {en,fr}        language for standard variables in output file
                         (default: fr)
 

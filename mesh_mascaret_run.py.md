@@ -18,8 +18,8 @@ ________________________________________________________________________________
 ~> Optional arguments:
   -h, --help            show this help message and exit
   --verbose, -v         increase output verbosity (default: False)
-  --dist_max DIST_MAX   distance de recherche maxi des 'intersections fictifs'
-                        pour les limites de lits (en m) (default: 0.01)
+  --dist_max DIST_MAX   maximum search distance to rescue intersections for
+                        limits (in m) (default: 0.01)
 
 ~> Input Mascaret files arguments:
   infile_geo            Mascaret geometry file (*.georef, *.georefC)
@@ -44,7 +44,8 @@ ________________________________________________________________________________
                         for values (default: LINEAR)
 
 ~> Output files arguments:
-  outfile_mesh          Telemac results file
+  outfile_mesh          2D results file. Supports formats: Telemac (*.slf),
+                        BlueKenue (*.t3s) and LandXML (*.xml)
   --lang {en,fr}        language for standard variables in output file
                         (default: fr)
 ```

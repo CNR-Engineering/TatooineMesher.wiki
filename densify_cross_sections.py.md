@@ -12,16 +12,17 @@ ________________________________________________________________________________
 
 densify_cross_sections.py
 
-Interpolate intermediate cross-sections
+Interpolate initial and intermediate cross-sections
+Multiple variables are supported if input cross-sections file is a shapefile with POINTZ type.
 ________________________________________________________________________________
 
 ~> Optional arguments:
   -h, --help            show this help message and exit
   --verbose, -v         increase output verbosity (default: False)
-  --dist_max DIST_MAX   distance de recherche maxi des 'intersections fictifs'
-                        pour les limites de lits (en m) (default: 0.01)
+  --dist_max DIST_MAX   maximum search distance to rescue intersections for
+                        limits (in m) (default: 0.01)
 
-~> Input files:
+~> Input files arguments:
   infile_axis           hydraulic axis file (*.shp, *.i2s)
   infile_cross_sections
                         cross-sections file (*.shp, *.i3s)
