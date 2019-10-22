@@ -10,8 +10,8 @@ usage: mesh_crue10_run.py [-h] [--verbose] [--dist_max DIST_MAX] --long_step
                           [--infile_dem INFILE_DEM]
                           [--branch_types_filter BRANCH_TYPES_FILTER [BRANCH_TYPES_FILTER ...]]
                           [--branch_patterns BRANCH_PATTERNS [BRANCH_PATTERNS ...]]
-                          [--floodplain_step FLOODPLAIN_STEP]
-                          infile_etu model_name
+                          [--floodplain_step FLOODPLAIN_STEP] [--lang {en,fr}]
+                          infile_etu model_name outfile_mesh
 
 ________________________________________________________________________________
 
@@ -70,6 +70,11 @@ ________________________________________________________________________________
                         for values (default: LINEAR)
   --floodplain_step FLOODPLAIN_STEP
                         floodplain space step (in m) (default: None)
+
+~> Output files arguments:
+  outfile_mesh          Telemac results file
+  --lang {en,fr}        language for standard variables in output file
+                        (default: fr)
 
 ~> Parameters to filter branches:
   --branch_types_filter BRANCH_TYPES_FILTER [BRANCH_TYPES_FILTER ...]

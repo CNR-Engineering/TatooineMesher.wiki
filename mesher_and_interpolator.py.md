@@ -7,9 +7,8 @@ usage: mesher_and_interpolator.py [-h] [--verbose] [--dist_max DIST_MAX]
                           [--interp_values {LINEAR,B-SPLINE,AKIMA,PCHIP,CUBIC_SPLINE,BILINEAR,BICUBIC,BIVARIATE_SPLINE}]
                           [--infile_constraint_lines INFILE_CONSTRAINT_LINES]
                           [--attr_cross_sections ATTR_CROSS_SECTIONS]
-                          [--outfile_mesh OUTFILE_MESH]
-                          [--outfile_nodes OUTFILE_NODES]
-                          infile_axis infile_cross_sections
+                          [--lang {en,fr}] [--outfile_nodes OUTFILE_NODES]
+                          infile_axis infile_cross_sections outfile_mesh
 
 ________________________________________________________________________________
 
@@ -53,11 +52,10 @@ ________________________________________________________________________________
                         interpolation method (crosswise for 1D or global 2D)
                         for values (default: LINEAR)
 
-~> Output files:
-  --outfile_mesh OUTFILE_MESH
-                        output mesh file. Supported formats: slf (Telemac),
-                        t3s (BlueKenue), and xml (LandXML for GIS) (default:
-                        None)
+~> Output files arguments:
+  outfile_mesh          Telemac results file
+  --lang {en,fr}        language for standard variables in output file
+                        (default: fr)
   --outfile_nodes OUTFILE_NODES
                         output points set file with mesh nodes (*.shp, *.xyz)
                         (default: None)

@@ -5,8 +5,8 @@ usage: mesh_mascaret_run.py [-h] [--verbose] [--dist_max DIST_MAX] --long_step
                           [--constant_long_disc]
                           [--interp_constraint_lines {LINEAR,FINITE_DIFF,CARDINAL}]
                           [--interp_values {LINEAR,B-SPLINE,AKIMA,PCHIP,CUBIC_SPLINE,BILINEAR,BICUBIC,BIVARIATE_SPLINE}]
-                          [--infile_res INFILE_RES]
-                          infile_geo
+                          [--infile_res INFILE_RES] [--lang {en,fr}]
+                          infile_geo outfile_mesh
 
 ________________________________________________________________________________
 
@@ -42,5 +42,10 @@ ________________________________________________________________________________
   --interp_values {LINEAR,B-SPLINE,AKIMA,PCHIP,CUBIC_SPLINE,BILINEAR,BICUBIC,BIVARIATE_SPLINE}
                         interpolation method (crosswise for 1D or global 2D)
                         for values (default: LINEAR)
+
+~> Output files arguments:
+  outfile_mesh          Telemac results file
+  --lang {en,fr}        language for standard variables in output file
+                        (default: fr)
 ```
 
