@@ -1,20 +1,33 @@
 # Lateral discretization
 
-`lat_step`
+Set one the 2 following arguments with their corresponding value:
+- `--lat_step`: target lateral space (in m)
+- `--nb_pts_lat`: number of nodes laterally
 
-`nb_pts_lat`
+The first option is recommanded to build an unstructured mesh.
+The last argument is not compatible with more than 2 constraint lines.
+
+![Illustration lateral discretization](https://raw.githubusercontent.com/CNR-Engineering/TatooineMesher/master/media/publi/presentation/figures/plot_comp_lateral-discretization.png)
 
 # Longitudinal discretization
 
-`long_step`
+Specify the argument `--long_step` with the target longitudinal space (in m).
 
-`--constant_long_disc`
+The optional argument `--constant_long_disc` can be used to generate a mesh with the same number of nodes laterally:
+![Illustration of argument constant_long_disc](https://raw.githubusercontent.com/CNR-Engineering/TatooineMesher/master/media/publi/presentation/figures/plot_comp_constant-ech-long.png)
 
-Note: [[mesh_crue10_run.py]] has the optional argument `--floodplain_step` to specify elements size if "casiers" are meshed.
+# Discretization of floodplains
+
+Only the tool [[mesh_crue10_run.py]] has the optional argument `--floodplain_step` to specify the length (in m) of element edges.
+The "casiers" are simply not meshed if this argument is not provided.
 
 # Constraint lines
 
-`--constraint_lines`
+Constraint lines can be defined in a [geometry file](File-formats##file-for-constraint-lines) and its path specify after the optional argument `--constraint_lines`.
+
+If this argument is not set, the whole river reach is meshed.
+
+![Illustration of constraint lines](https://raw.githubusercontent.com/CNR-Engineering/TatooineMesher/master/media/publi/presentation/figures/plot_comp_constraint-lines.png)
 
 `--interp_constraint_lines`
 
@@ -22,4 +35,4 @@ Note: [[mesh_crue10_run.py]] has the optional argument `--floodplain_step` to sp
 
 `--project_straight_line`
 
-Note: [[mesh_mascaret_run.py]] does not provide this option because cross-sections are built orthogonal to hydraulic axis.
+> 💡 [[mesh_mascaret_run.py]] does not provide this option because cross-sections are built orthogonal to hydraulic axis.
