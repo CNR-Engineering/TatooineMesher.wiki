@@ -60,14 +60,3 @@ ________________________________________________________________________________
                         output points set file with mesh nodes (*.shp, *.xyz)
                         (default: None)
 ```
-
-- Mesh over multiple branches
-- Interpolation multiple frames and multiple variables:
-  - 1D variables: free surface elevation, Froude number...
-  - 2D variables: bottom elevation, friction coefficient, water depth, bed shear stress...
-
-Visualization examples:
-
-Froude number | Water depth
-------------- | -------------
-![Froude number visualization](https://raw.githubusercontent.com/CNR-Engineering/TatooineMesher/master/media/publi/presentation/figures/mesh_crue10_run_froude.png) | ![Froude number visualization](https://raw.githubusercontent.com/CNR-Engineering/TatooineMesher/master/media/publi/presentation/figures/mesh_crue10_run_hauteur_eau.png)
