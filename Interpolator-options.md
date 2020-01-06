@@ -1,5 +1,7 @@
-The argument `--interp_values` is used to choose the interpolation method(s).
-If this argument is not provided, the **linear interpolation** is used as the default interpolation for the lateral and longitudinal directions.
+The argument `--interp_values` is used to select the **lateral ** and **longitudinal ** interpolation methods.
+If this argument is not provided, the **linear interpolation** is used as the default interpolation method for the lateral and longitudinal directions. This is generally satisfactory and is robust in case of brupt change in the bathymetry.
+
+> 💡 The interpolation of X and Y coordinates (for the nodes) is described in the [[Mesher options]].
 
 For advanced user, the interpolation methods implemented in TatooineMesher are:
 <table>
