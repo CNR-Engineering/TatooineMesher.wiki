@@ -52,3 +52,4 @@ ________________________________________________________________________________
                         (*.i3s, *.georefC, *.shp)
 ```
 
+![Densifier illustration](https://github.com/CNR-Engineering/TatooineMesher/blob/master/media/densifier.png)
