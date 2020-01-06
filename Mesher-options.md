@@ -23,16 +23,24 @@ The "casiers" are simply not meshed if this argument is not provided.
 
 # Constraint lines
 
-Constraint lines can be defined in a [geometry file](File-formats##file-for-constraint-lines) and its path specify after the optional argument `--constraint_lines`.
+Constraint lines can be defined in a [geometry file](File-formats#file-for-constraint-lines) and its path specify after the optional argument `--constraint_lines`.
 
-If this argument is not set, the whole river reach is meshed.
+If this argument is not provided, the whole river reach wdith is meshed.
 
 ![Illustration of constraint lines](https://raw.githubusercontent.com/CNR-Engineering/TatooineMesher/master/media/publi/presentation/figures/plot_comp_constraint-lines.png)
 
-`--interp_constraint_lines`
+
+## Interpolation of X and Y coordinates
+By default coordinates of nodes are interpolated **linearly** along points of the constraint lines.
+
+The argument `--interp_constraint_lines` can be set the string `FINITE_DIFF` (or `CARDINAL`) to smooth the interpolation (Cubic Spline interpolation):
+
+![Illustration of interp_constraint_lines](https://raw.githubusercontent.com/CNR-Engineering/TatooineMesher/master/media/publi/presentation/figures/plot_comp_xy-interp.png)
 
 # Planar projection of cross-sections
 
-`--project_straight_line`
+Cross-sections can be projected along a straight line with the optional argument `--project_straight_line`.
+
+![Illustration of project_straight_line](https://raw.githubusercontent.com/CNR-Engineering/TatooineMesher/master/media/publi/presentation/figures/plot_comp_project.png)
 
 > 💡 [[mesh_mascaret_run.py]] does not provide this option because cross-sections are built orthogonal to hydraulic axis.
