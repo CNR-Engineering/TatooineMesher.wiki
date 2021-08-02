@@ -28,9 +28,11 @@ Les variables écrites dans le fichier de sortie sont :
 * FOND
 * IS LIT ACTIVE (0 = lit inactif, 1 = lit actif)
 * FROTTEMENT (moyenne sur la verticale si plusieurs valeurs)
-* Les variables supplémentaires si un résultat est lu sont :
-    * HAUTEUR D'EAU (la variable 'Z' est nécessaire)
+    * HAUTEUR D'EAU (la variable 'Z' aux sections/casiers est nécessaire.
+        Attention, il ne faut pas avoir sorti la charge 'H' aux sections)
     * VITESSE SCALAIRE (seulement si la variable 'Vact' est présente)
+
+Seulement les branches et les casiers actifs sont traités.
 ________________________________________________________________________________
 
 ~> Optional arguments:
